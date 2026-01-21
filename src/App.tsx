@@ -1,14 +1,18 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { TerroirSection } from './components/TerroirSection';
+import { CatalogSection } from './components/CatalogSection';
 import { Scene3D } from './components/Scene3D';
 import { FooterSection } from './components/FooterSection';
 import { useLenisGsap } from './hooks/useLenisGsap';
 import { createInitialScrollState } from './types/scroll';
+import type { WineItem } from './data/wines';
 
 export default function App() {
   const scrollStateRef = useRef(createInitialScrollState());
   const { scrollTo } = useLenisGsap(scrollStateRef);
+  const [, setSelectedWine] = useState<WineItem | null>(null);
 
   return (
     <div className="relative min-h-screen bg-[#F6F1E7] text-[#1B1716]">
@@ -18,6 +22,11 @@ export default function App() {
         <HeroSection
           scrollStateRef={scrollStateRef}
           onExplore={() => scrollTo('#terroir')}
+        />
+        <TerroirSection scrollStateRef={scrollStateRef} />
+        <CatalogSection
+          scrollStateRef={scrollStateRef}
+          onSelectWine={setSelectedWine}
         />
       </main>
       <FooterSection
