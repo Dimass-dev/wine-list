@@ -39,3 +39,21 @@ body {
 .font-editorial {
   font-family: var(--font-serif);
 }
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFE7D8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(74, 18, 28, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 18, 28, 0.6);
+}
