@@ -52,7 +52,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
           start: 'top top',
           end: () => `+=${getScrollDistance()}`,
           pin: true,
-          scrub: 0.75,
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -186,7 +186,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
             return (
               <div key={wine.id} className="flex items-stretch gap-6 sm:gap-8 shrink-0">
                 {isCategoryStart && (
-                  <div className="w-[240px] sm:w-[270px] shrink-0 flex flex-col justify-between rounded-2xl border border-[#1B1716]/12 bg-[#1B1716]/[0.03] p-6 sm:p-7 backdrop-blur-sm">
+                  <div className="w-[240px] sm:w-[270px] shrink-0 flex flex-col justify-between rounded-2xl border border-[#1B1716]/12 bg-[#EDE4D3]/55 p-6 sm:p-7">
                     <div className="space-y-3">
                       <span
                         className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.26em] font-medium"
@@ -225,7 +225,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
                   role="button"
                   tabIndex={0}
                   aria-label={`Открыть дегустационные заметки: ${wine.name}`}
-                  className="group relative w-[84vw] sm:w-[400px] lg:w-[430px] shrink-0 flex flex-col justify-between rounded-2xl border border-[#1B1716]/12 bg-[#FBF8F2]/92 backdrop-blur-md p-7 sm:p-8 shadow-[0_18px_48px_rgba(27,23,22,0.06)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#4A121C]/35 hover:shadow-[0_28px_64px_rgba(74,18,28,0.12)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4A121C]/50"
+                  className="group relative w-[84vw] sm:w-[400px] lg:w-[430px] shrink-0 flex flex-col justify-between rounded-2xl border border-[#1B1716]/12 bg-[#FBF8F2]/96 p-7 sm:p-8 shadow-[0_18px_48px_rgba(27,23,22,0.06)] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[#4A121C]/35 hover:shadow-[0_28px_64px_rgba(74,18,28,0.12)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4A121C]/50"
                 >
                   {/* Top metadata line */}
                   <div className="space-y-5">

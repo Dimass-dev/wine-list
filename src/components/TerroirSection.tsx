@@ -49,7 +49,7 @@ export function TerroirSection({ scrollStateRef }: TerroirSectionProps) {
           start: 'top top',
           end: () => `+=${window.innerHeight * 2.8}`,
           pin: true,
-          scrub: 0.75,
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -185,7 +185,7 @@ export function TerroirSection({ scrollStateRef }: TerroirSectionProps) {
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              className="absolute inset-x-0 rounded-2xl border border-[#1B1716]/12 bg-[#F6F1E7]/88 backdrop-blur-md p-7 sm:p-9 shadow-[0_24px_60px_rgba(27,23,22,0.08)]"
+              className="absolute inset-x-0 rounded-2xl border border-[#1B1716]/12 bg-[#F6F1E7]/94 backdrop-blur-sm p-7 sm:p-9 shadow-[0_24px_60px_rgba(27,23,22,0.08)] will-change-transform"
             >
               <div className="flex items-center justify-between border-b border-[#1B1716]/10 pb-4 mb-6">
                 <span className="font-editorial italic text-3xl text-[#4A121C]">

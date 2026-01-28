@@ -14,7 +14,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
           className="pointer-events-auto group flex items-center gap-3 text-left focus:outline-none"
           aria-label="Наверх — Maison de Terroir"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#4A121C]/25 bg-[#F6F1E7]/80 backdrop-blur-md text-[#4A121C] transition-colors duration-300 group-hover:bg-[#4A121C] group-hover:text-[#F6F1E7]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#4A121C]/25 bg-[#F6F1E7]/85 backdrop-blur-sm text-[#4A121C] transition-colors duration-300 group-hover:bg-[#4A121C] group-hover:text-[#F6F1E7]">
             <Wine className="h-4 w-4" strokeWidth={1.6} />
           </span>
           <span className="flex flex-col leading-none">
@@ -29,7 +29,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
 
         <nav
           aria-label="Навигация по винной карте"
-          className="pointer-events-auto hidden md:flex items-center gap-8 rounded-full border border-[#1B1716]/10 bg-[#F6F1E7]/75 px-7 py-2.5 backdrop-blur-md shadow-[0_8px_30px_rgba(27,23,22,0.05)]"
+          className="pointer-events-auto hidden md:flex items-center gap-8 rounded-full border border-[#1B1716]/10 bg-[#F6F1E7]/82 px-7 py-2.5 backdrop-blur-sm shadow-[0_8px_30px_rgba(27,23,22,0.05)]"
         >
           <button
             type="button"

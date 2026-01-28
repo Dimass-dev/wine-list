@@ -23,58 +23,57 @@ export function HeroSection({ scrollStateRef, onExplore }: HeroSectionProps) {
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-          scrollStateRef.current.heroProgress = self.progress;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+          onUpdate: (self) => {
+            scrollStateRef.current.heroProgress = self.progress;
+          },
         },
       });
 
       if (titleLeftRef.current) {
-        gsap.to(titleLeftRef.current, {
-          yPercent: -24,
-          xPercent: -4,
-          opacity: 0.25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
+        tl.to(
+          titleLeftRef.current,
+          {
+            yPercent: -24,
+            xPercent: -4,
+            opacity: 0.25,
+            ease: 'none',
+            duration: 1,
           },
-        });
+          0
+        );
       }
 
       if (titleRightRef.current) {
-        gsap.to(titleRightRef.current, {
-          yPercent: -14,
-          xPercent: 4,
-          opacity: 0.25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
+        tl.to(
+          titleRightRef.current,
+          {
+            yPercent: -14,
+            xPercent: 4,
+            opacity: 0.25,
+            ease: 'none',
+            duration: 1,
           },
-        });
+          0
+        );
       }
 
       if (metaRef.current) {
-        gsap.to(metaRef.current, {
-          y: -36,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: '55% top',
-            scrub: true,
+        tl.to(
+          metaRef.current,
+          {
+            y: -36,
+            opacity: 0,
+            ease: 'none',
+            duration: 0.55,
           },
-        });
+          0
+        );
       }
     }, section);
 

@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
+import { Component, memo, Suspense, useMemo, useRef } from 'react';
 import type { MutableRefObject, ReactNode } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, useGLTF } from '@react-three/drei';
@@ -55,8 +55,6 @@ function WineBottleRig({ scrollStateRef }: Scene3DProps) {
     cloned.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
 
         const enhanceMat = (mat: THREE.Material) => {
           const std = mat as THREE.MeshStandardMaterial;
@@ -76,17 +74,6 @@ function WineBottleRig({ scrollStateRef }: Scene3DProps) {
 
     return cloned;
   }, [gltf.scene]);
-
-  useEffect(() => {
-    return () => {
-      bottleObject.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) {
-          const mesh = child as THREE.Mesh;
-          mesh.geometry?.dispose();
-        }
-      });
-    };
-  }, [bottleObject]);
 
   const targetVec = useMemo(() => new THREE.Vector3(), []);
   const rimColors = useMemo(
@@ -218,7 +205,6 @@ function WineBottleRig({ scrollStateRef }: Scene3DProps) {
         position={[4.5, 6.5, 5.5]}
         intensity={2.1}
         color="#FFF3DE"
-        castShadow
       />
       <directionalLight
         position={[-5, 2.5, -3.5]}
@@ -288,6 +274,8 @@ function WineBottleRig({ scrollStateRef }: Scene3DProps) {
         scale={7.5}
         blur={2.4}
         far={4.2}
+        resolution={256}
+        frames={1}
         color="#3B1018"
       />
     </>
@@ -296,7 +284,7 @@ function WineBottleRig({ scrollStateRef }: Scene3DProps) {
 
 useGLTF.preload(MODEL_PATH);
 
-export function Scene3D({ scrollStateRef }: Scene3DProps) {
+export const Scene3D = memo(function Scene3D({ scrollStateRef }: Scene3DProps) {
   return (
     <div
       aria-hidden="true"
@@ -304,7 +292,7 @@ export function Scene3D({ scrollStateRef }: Scene3DProps) {
     >
       <CanvasErrorBoundary>
         <Canvas
-          dpr={[1, 2]}
+          dpr={[1, 1.5]}
           camera={{ position: [0, 0.12, 5.4], fov: 35, near: 0.1, far: 50 }}
           gl={{
             antialias: true,
@@ -321,4 +309,4 @@ export function Scene3D({ scrollStateRef }: Scene3DProps) {
       </CanvasErrorBoundary>
     </div>
   );
-}
+});

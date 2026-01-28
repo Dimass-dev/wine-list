@@ -54,9 +54,10 @@ export function FooterSection({ scrollStateRef, onScrollTop }: FooterSectionProp
       {/* Warm cellar glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full opacity-25 blur-3xl"
+        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full opacity-30"
         style={{
-          background: 'radial-gradient(circle, #9A7B4F 0%, transparent 70%)',
+          background:
+            'radial-gradient(circle, rgba(154, 123, 79, 0.75) 0%, rgba(154, 123, 79, 0.22) 38%, transparent 72%)',
         }}
       />
 
