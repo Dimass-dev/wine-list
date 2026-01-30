@@ -127,15 +127,15 @@ export function TerroirSection({ scrollStateRef }: TerroirSectionProps) {
         <div className="lg:col-span-4 z-20 space-y-8">
           <div className="space-y-4">
             <p className="text-[11px] uppercase tracking-[0.32em] text-[#4A121C] font-medium">
-              Глава I · Терруар и происхождение
+              Chapter I · Terroir & Provenance
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl xl:text-[3.6rem] leading-[0.95] text-[#1B1716] font-normal">
-              Голос почвы,
-              <span className="block italic text-[#4A121C]">высеченный в камне</span>
+              The Voice of Soil,
+              <span className="block italic text-[#4A121C]">carved in stone</span>
             </h2>
             <p className="text-sm leading-relaxed text-[#5C524E] max-w-sm">
-              Мы отбираем хозяйства с многовековой историей, где минимальное
-              вмешательство в погребе позволяет услышать чистый почерк виноградника.
+              We partner with historic estates where minimal cellar intervention
+              allows the pure signature of each vineyard to speak with quiet clarity.
             </p>
           </div>
 
@@ -208,7 +208,7 @@ export function TerroirSection({ scrollStateRef }: TerroirSectionProps) {
                 </div>
 
                 <blockquote className="font-editorial italic text-xl sm:text-2xl text-[#4A121C] leading-snug border-l-2 border-[#4A121C]/35 pl-4 py-0.5">
-                  «{chapter.quote}»
+                  “{chapter.quote}”
                 </blockquote>
 
                 <p className="text-sm leading-relaxed text-[#5C524E]">
@@ -219,7 +219,7 @@ export function TerroirSection({ scrollStateRef }: TerroirSectionProps) {
                   <div className="space-y-1">
                     <dt className="uppercase tracking-[0.2em] text-[#5C524E] flex items-center gap-1.5">
                       <Mountain className="h-3.5 w-3.5 text-[#4A121C]" />
-                      Почва и высота
+                      Soil & Elevation
                     </dt>
                     <dd className="text-[#1B1716] leading-snug">
                       {chapter.soil} · {chapter.elevation}
@@ -228,7 +228,7 @@ export function TerroirSection({ scrollStateRef }: TerroirSectionProps) {
                   <div className="space-y-1">
                     <dt className="uppercase tracking-[0.2em] text-[#5C524E] flex items-center gap-1.5">
                       <Sparkles className="h-3.5 w-3.5 text-[#4A121C]" />
-                      Ключевые сорта
+                      Signature Grapes
                     </dt>
                     <dd className="text-[#1B1716] leading-snug">
                       {chapter.signatureGrape}

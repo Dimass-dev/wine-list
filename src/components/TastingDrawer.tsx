@@ -21,10 +21,10 @@ const STRUCTURE_LABELS: {
   key: keyof WineItem['structure'];
   label: string;
 }[] = [
-  { key: 'body', label: 'Тело и плотность' },
-  { key: 'acidity', label: 'Кислотность' },
-  { key: 'tannins', label: 'Танинная структура' },
-  { key: 'minerality', label: 'Минеральность' },
+  { key: 'body', label: 'Body & Weight' },
+  { key: 'acidity', label: 'Acidity' },
+  { key: 'tannins', label: 'Tannin Structure' },
+  { key: 'minerality', label: 'Minerality' },
 ];
 
 export function TastingDrawer({
@@ -75,7 +75,7 @@ export function TastingDrawer({
             <div className="flex items-center justify-between px-7 sm:px-9 py-5 border-b border-[#1B1716]/12 bg-[#F6F1E7]/95 backdrop-blur-md">
               <div className="flex items-center gap-3">
                 <span className="font-editorial italic text-xl text-[#4A121C]">
-                  Кюве № {wine.number}
+                  Cuvée No. {wine.number}
                 </span>
                 <span className="h-3.5 w-px bg-[#1B1716]/15" />
                 <span
@@ -96,7 +96,7 @@ export function TastingDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Закрыть дегустационную карту"
+                aria-label="Close tasting sheet"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-[#1B1716]/15 text-[#1B1716] hover:bg-[#4A121C] hover:border-[#4A121C] hover:text-[#F6F1E7] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -123,7 +123,7 @@ export function TastingDrawer({
                 </h2>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#9A7B4F] pt-1">
                   <span className="font-medium text-[#4A121C]">
-                    Винтаж {wine.vintage}
+                    Vintage {wine.vintage}
                   </span>
                   <span>·</span>
                   <span>{wine.appellation}</span>
@@ -141,10 +141,10 @@ export function TastingDrawer({
               >
                 <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-[#4A121C] font-medium">
                   <Wine className="h-3.5 w-3.5" />
-                  Дегустационная заметка сомелье
+                  Sommelier’s Tasting Note
                 </div>
                 <p className="font-editorial italic text-xl text-[#1B1716] leading-snug">
-                  «{wine.shortNote}»
+                  “{wine.shortNote}”
                 </p>
                 <p className="text-sm leading-relaxed text-[#5C524E]">
                   {wine.sommelierNote}
@@ -161,7 +161,7 @@ export function TastingDrawer({
                 <div className="rounded-xl border border-[#1B1716]/10 bg-[#FBF8F2] p-4 space-y-1.5">
                   <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#5C524E]">
                     <Thermometer className="h-3.5 w-3.5 text-[#4A121C]" />
-                    Подача
+                    Serving
                   </span>
                   <p className="font-editorial text-xl text-[#1B1716]">
                     {wine.servingTemp}
@@ -171,7 +171,7 @@ export function TastingDrawer({
                 <div className="rounded-xl border border-[#1B1716]/10 bg-[#FBF8F2] p-4 space-y-1.5">
                   <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#5C524E]">
                     <Clock className="h-3.5 w-3.5 text-[#4A121C]" />
-                    Декантация
+                    Decanting
                   </span>
                   <p className="font-editorial text-xl text-[#1B1716]">
                     {wine.decanting}
@@ -181,7 +181,7 @@ export function TastingDrawer({
                 <div className="rounded-xl border border-[#1B1716]/10 bg-[#FBF8F2] p-4 space-y-1.5">
                   <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#5C524E]">
                     <Droplets className="h-3.5 w-3.5 text-[#4A121C]" />
-                    Крепость
+                    ABV
                   </span>
                   <p className="font-editorial text-xl text-[#1B1716]">
                     {wine.alcohol}
@@ -193,7 +193,7 @@ export function TastingDrawer({
               <div className="space-y-3">
                 <h3 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#5C524E]">
                   <Sparkles className="h-3.5 w-3.5 text-[#9A7B4F]" />
-                  Ароматический букет
+                  Aromatic Bouquet
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {wine.aromas.map((aroma, index) => (
@@ -213,7 +213,7 @@ export function TastingDrawer({
               {/* Structure & balance bars */}
               <div className="space-y-3.5">
                 <h3 className="text-[11px] uppercase tracking-[0.26em] text-[#5C524E]">
-                  Архитектура вкуса
+                  Palate Architecture
                 </h3>
                 <div className="space-y-3">
                   {STRUCTURE_LABELS.map(({ key, label }, i) => {
@@ -249,7 +249,7 @@ export function TastingDrawer({
               <div className="space-y-3">
                 <h3 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#5C524E]">
                   <UtensilsCrossed className="h-3.5 w-3.5 text-[#4A121C]" />
-                  Гастрономическое сопровождение
+                  Gastronomic Pairings
                 </h3>
                 <ul className="space-y-2">
                   {wine.pairings.map((pairing) => (
@@ -272,7 +272,7 @@ export function TastingDrawer({
             <div className="border-t border-[#1B1716]/12 bg-[#EFE7D8]/90 px-7 sm:px-9 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.24em] text-[#5C524E]">
-                  Бутылка 750 мл / Бокал 125 мл
+                  Bottle 750 ml / Glass 125 ml
                 </p>
                 <div className="flex items-baseline gap-2.5 mt-0.5">
                   <span className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1B1716]">
@@ -289,7 +289,7 @@ export function TastingDrawer({
                 onClick={onReserveBottle}
                 className="rounded-full bg-[#4A121C] px-6 py-3 text-[11px] uppercase tracking-[0.24em] font-medium text-[#F6F1E7] hover:bg-[#6B1D2B] transition-colors cursor-pointer"
               >
-                Отложить к столу
+                Reserve for Your Table
               </button>
             </div>
           </motion.aside>

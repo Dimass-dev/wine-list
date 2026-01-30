@@ -98,25 +98,25 @@ export function HeroSection({ scrollStateRef, onExplore }: HeroSectionProps) {
 
       {/* Top editorial index strip */}
       <div className="mx-auto w-full max-w-[1440px] flex items-center justify-between border-t border-[#1B1716]/12 pt-4 text-[11px] uppercase tracking-[0.26em] text-[#5C524E]">
-        <span>Издание XII · Винный погреб</span>
-        <span className="hidden sm:inline">Бордо · Бургундия · Эльзас · Пьемонт</span>
-        <span>t° 12.5 °C · 72% влажн.</span>
+        <span>Edition XII · Wine Cellar</span>
+        <span className="hidden sm:inline">Bordeaux · Bourgogne · Alsace · Piedmont</span>
+        <span>12.5 °C · 72% Humidity</span>
       </div>
 
       {/* Main monumental editorial typography framing the 3D wine bottle */}
       <div className="relative mx-auto w-full max-w-[1440px] my-auto py-12 lg:py-0 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
         <div ref={titleLeftRef} className="lg:col-span-5 z-20 space-y-6">
           <p className="text-xs uppercase tracking-[0.32em] text-[#4A121C] font-medium">
-            Авторская коллекция сомелье
+            Sommelier’s Curated Collection
           </p>
           <h1 className="font-editorial text-[clamp(3.6rem,7.2vw,6.8rem)] leading-[0.88] tracking-[-0.02em] text-[#1B1716] font-normal">
-            Винная
-            <span className="block italic text-[#4A121C] pl-4 sm:pl-10">карта</span>
+            The Wine
+            <span className="block italic text-[#4A121C] pl-4 sm:pl-10">List</span>
           </h1>
           <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-[#5C524E]">
-            Тщательно собранный архив великих терруаров Старого Света — от
-            кристальных белых вин Шабли и Эльзаса до выдержанных миллезимов
-            Пойяка, Кот-де-Нюи и Бароло.
+            A meticulously curated archive of Old World grand terroirs — from
+            crystalline whites of Chablis and Alsace to cellared vintages of
+            Pauillac, Côte de Nuits, and Barolo.
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export function HeroSection({ scrollStateRef, onExplore }: HeroSectionProps) {
         >
           <div className="border-l-2 lg:border-l-0 lg:border-r-2 border-[#4A121C]/40 pl-4 lg:pl-0 lg:pr-5 space-y-1.5">
             <span className="block text-[10px] uppercase tracking-[0.28em] text-[#5C524E]">
-              Кюве вечера
+              Cuvée of the Evening
             </span>
             <p className="font-editorial text-2xl sm:text-3xl text-[#1B1716] italic">
               Château Pichon Baron
@@ -145,7 +145,7 @@ export function HeroSection({ scrollStateRef, onExplore }: HeroSectionProps) {
                 180+
               </span>
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#5C524E]">
-                этикеток в погребе
+                labels in the cellar
               </span>
             </div>
             <div>
@@ -153,7 +153,7 @@ export function HeroSection({ scrollStateRef, onExplore }: HeroSectionProps) {
                 1998
               </span>
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#5C524E]">
-                старейший винтаж
+                oldest vintage
               </span>
             </div>
           </div>
@@ -166,8 +166,8 @@ export function HeroSection({ scrollStateRef, onExplore }: HeroSectionProps) {
         className="mx-auto w-full max-w-[1440px] flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 border-b border-[#1B1716]/12 pb-4 z-20"
       >
         <p className="max-w-sm text-xs leading-relaxed text-[#5C524E]">
-          Листайте страницу, чтобы исследовать геологию терруаров и открыть
-          дегустационные заметки каждого вина.
+          Scroll to explore the geology of each terroir and uncover the
+          sommelier’s tasting notes for every bottle.
         </p>
 
         <button
@@ -175,7 +175,7 @@ export function HeroSection({ scrollStateRef, onExplore }: HeroSectionProps) {
           onClick={onExplore}
           className="group inline-flex items-center gap-3 text-xs uppercase tracking-[0.26em] text-[#4A121C] font-medium hover:opacity-75 transition-opacity cursor-pointer"
         >
-          <span>Открыть карту</span>
+          <span>Explore the List</span>
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#4A121C]/30 transition-transform duration-500 group-hover:translate-y-1">
             <ArrowDown className="h-3.5 w-3.5" />
           </span>

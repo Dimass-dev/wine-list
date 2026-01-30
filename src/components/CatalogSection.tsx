@@ -137,10 +137,10 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14 z-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2">
           <p className="text-[11px] uppercase tracking-[0.32em] text-[#4A121C] font-medium">
-            Глава II · Винный атлас
+            Chapter II · Wine Atlas
           </p>
           <h2 className="font-editorial text-4xl sm:text-5xl text-[#1B1716] leading-none font-normal">
-            Коллекция <span className="italic text-[#4A121C]">погреба</span>
+            Cellar <span className="italic text-[#4A121C]">Collection</span>
           </h2>
         </div>
 
@@ -195,7 +195,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
                           color: theme.accent,
                         }}
                       >
-                        Раздел 0{CATEGORY_ORDER.indexOf(wine.category) + 1}
+                        Section 0{CATEGORY_ORDER.indexOf(wine.category) + 1}
                       </span>
                       <h3 className="font-editorial text-4xl text-[#1B1716] leading-tight">
                         {theme.label}
@@ -208,7 +208,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
                       </p>
                       <div className="h-px w-12 bg-[#4A121C]/40" />
                       <p className="text-[10px] uppercase tracking-[0.24em] text-[#5C524E]">
-                        Нажмите на карту для дегустации
+                        Select a bottle for tasting notes
                       </p>
                     </div>
                   </div>
@@ -224,7 +224,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
                   }}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Открыть дегустационные заметки: ${wine.name}`}
+                  aria-label={`Open tasting notes: ${wine.name}`}
                   className="group relative w-[84vw] sm:w-[400px] lg:w-[430px] shrink-0 flex flex-col justify-between rounded-2xl border border-[#1B1716]/12 bg-[#FBF8F2]/96 p-7 sm:p-8 shadow-[0_18px_48px_rgba(27,23,22,0.06)] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[#4A121C]/35 hover:shadow-[0_28px_64px_rgba(74,18,28,0.12)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4A121C]/50"
                 >
                   {/* Top metadata line */}
@@ -232,7 +232,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
                     <div className="flex items-center justify-between border-b border-[#1B1716]/10 pb-4">
                       <div className="flex items-center gap-3">
                         <span className="font-editorial italic text-2xl text-[#4A121C]">
-                          № {wine.number}
+                          No. {wine.number}
                         </span>
                         <span className="h-3.5 w-px bg-[#1B1716]/15" />
                         <span className="text-xs uppercase tracking-[0.2em] text-[#5C524E]">
@@ -288,14 +288,14 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
                     <div className="space-y-1">
                       <span className="flex items-center gap-1 text-[11px] text-[#5C524E]">
                         <Thermometer className="h-3.5 w-3.5 text-[#4A121C]" />
-                        Подача {wine.servingTemp}
+                        Serve at {wine.servingTemp}
                       </span>
                       <div className="flex items-baseline gap-2.5">
                         <span className="font-editorial text-2xl font-semibold text-[#1B1716]">
                           {wine.priceBottle}
                         </span>
                         <span className="text-xs text-[#5C524E]">
-                          / {wine.priceGlass} бокал
+                          / {wine.priceGlass} glass
                         </span>
                       </div>
                     </div>
@@ -321,7 +321,7 @@ export function CatalogSection({ scrollStateRef, onSelectWine }: CatalogSectionP
           />
         </div>
         <span className="text-[11px] uppercase tracking-[0.24em] text-[#5C524E] shrink-0">
-          {WINES.length} избранных кюве · Белое → Розовое → Красное
+          {WINES.length} curated cuvées · White → Rosé → Red
         </span>
       </div>
     </section>
